@@ -5,10 +5,26 @@
     class="card mt-2 mx-auto d-flex align-center"
     prepend-icon="mdi-checkbox-marked-circle"
   >
-    <template v-slot:prepend>
-      <v-icon class="ma-0 pa-0" color="success"></v-icon>
+    <template #prepend>
+      <v-icon
+        class="ma-0 pa-0"
+        :class="
+          item.status.done
+            ? 'text-grey-lighten-1'
+            : 'text-decoration-none text-success'
+        "
+      ></v-icon>
     </template>
-    <p class="font-weight-bold text-grey-darken-3 pl-0">{{ item.name }}</p>
+    <p
+      class="font-weight-bold pl-0"
+      :class="
+        item.status.done
+          ? 'text-decoration-line-through text-grey-lighten-1'
+          : 'text-decoration-none text-grey-darken-3 '
+      "
+    >
+      {{ item.name }}
+    </p>
     <v-icon
       icon="mdi-delete"
       color="error"

@@ -1,47 +1,78 @@
 <template>
   <v-card class="d-flex flex-column card-div w-100">
-    <TodoActionButtons />
-    <div v-for="item in data" class="w-100 justify-center px-5">
-      <TodoCard :item="item" class="w-100 todo-card" />
+    <TodoActionButtons
+      :totalTasks="taskList.length"
+      :totalDoneTasks="getTotalDoneTasks()"
+    />
+    <div v-for="(item, index) in taskList" class="w-100 justify-center px-5">
+      <TodoCard
+        :item="item"
+        class="w-100 todo-card"
+        @click.prevent="setTaskDone(index)"
+      />
     </div>
-    <div class="textfield-div bg-grey-lighten-3 pt-3">
-      <v-text-field
-        label="New task"
-        variant="outlined"
-        class="px-5 pt-0 h-30 align-end textfield text-primary"
-        rounded="xl"
-        color="primary"
-      >
-        <template v-slot:append-inner>
-          <v-icon color="primary" icon="mdi-plus-circle" />
-        </template>
-      </v-text-field>
-    </div>
+    <v-row class="align-end">
+      <v-col>
+        <div class="textfield-div bg-grey-lighten-3 pt-5">
+          <v-text-field
+            v-model="taskInput"
+            label="New task"
+            variant="outlined"
+            class="px-5 pt-0 h-30 align-end textfield text-primary"
+            rounded="xl"
+            color="primary"
+          >
+            <template v-slot:append-inner>
+              <v-icon
+                color="primary"
+                icon="mdi-plus-circle"
+                @click="addNewTask()"
+              />
+            </template>
+          </v-text-field>
+        </div>
+      </v-col>
+    </v-row>
   </v-card>
 </template>
 <script setup>
-const data = reactive([
-  {
-    id: 0,
-    name: "Learn Nuxt 3",
+import { ref, computed } from "vue";
+import { useTodo } from "@/composables/useTodo.js";
+
+const { tasks, addTask, setDoneStatus } = useTodo();
+const taskInput = ref("");
+
+const taskList = computed(() => {
+  return tasks;
+});
+const addNewTask = () => {
+  let data = {
+    id: Math.random().toString(16).slice(2),
+    name: taskInput.value,
     status: {
       done: false,
     },
-  },
-  {
-    id: 1,
-    name: "Learn Vue 3",
-    status: {
-      done: false,
-    },
-  },
-]);
+  };
+  addTask(data);
+  taskInput.value = "";
+};
+const setTaskDone = (index) => {
+  setDoneStatus(index);
+};
+const getTotalDoneTasks = () => {
+  let doneCounter = 0;
+
+  tasks.forEach((task) => {
+    if (task.status.done) {
+      doneCounter++;
+    }
+  });
+  return doneCounter;
+};
 </script>
 <style lang="scss" scoped>
 .card-div {
   box-shadow: none !important;
-}
-.textfield-div {
-  margin-top: 235px;
+  max-height: 500px;
 }
 </style>

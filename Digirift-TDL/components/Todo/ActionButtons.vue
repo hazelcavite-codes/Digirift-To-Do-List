@@ -1,5 +1,7 @@
 <template>
-  <div class="d-flex todo-card-actions bg-grey-lighten-3 align-center w-100 pr-3 py-3 mb-5">
+  <div
+    class="d-flex todo-card-actions bg-grey-lighten-3 align-center w-100 pr-3 py-3 mb-5"
+  >
     <v-btn
       rounded="xl"
       size="small"
@@ -7,13 +9,13 @@
     >
       Tasks
       <div class="num-div rounded-circle pt-1 text-none text-primary ml-2">
-        3
+        {{ props.totalTasks }}
       </div>
     </v-btn>
     <v-btn rounded="xl" size="small" class="btn bg-primary pr-1 text-none ml-2">
       Tasks Done
       <div class="num-div rounded-circle pt-1 text-none text-primary ml-2">
-        0
+        {{ props.totalDoneTasks }}
       </div>
     </v-btn>
     <v-btn
@@ -32,7 +34,18 @@
     </v-btn>
   </div>
 </template>
-<script setup></script>
+<script setup>
+const props = defineProps({
+  totalTasks: {
+    type: Number,
+    default: 0,
+  },
+  totalDoneTasks: {
+    type: Number,
+    default: 0,
+  },
+});
+</script>
 <style lang="scss" scoped>
 .todo-card-actions {
   height: 60px;
