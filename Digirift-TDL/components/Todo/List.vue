@@ -11,8 +11,11 @@
         class="px-5 pt-0 h-30 align-end textfield text-primary"
         rounded="xl"
         color="primary"
-        append-inner-icon="mdi-plus-circle"
-      ></v-text-field>
+      >
+        <template v-slot:append-inner>
+          <v-icon color="primary" icon="mdi-plus-circle" />
+        </template>
+      </v-text-field>
     </div>
   </v-card>
 </template>
