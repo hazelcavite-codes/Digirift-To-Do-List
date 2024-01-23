@@ -52,7 +52,7 @@ const props = defineProps({
     }
   }
 }
-::v-deep .v-card-item__prepend {
+:deep(.v-card-item__prepend) {
   padding: 0 !important;
 }
 </style>
