@@ -6,14 +6,19 @@
     prepend-icon="mdi-checkbox-marked-circle"
   >
     <template #prepend>
-      <v-icon
-        class="ma-0 pa-0"
+      <v-btn
+        size="sm"
+        variant="plain"
+        class="m-0 p-0"
         :class="
           item.status.done
             ? 'text-grey-lighten-1'
             : 'text-decoration-none text-success'
         "
-      ></v-icon>
+        icon="mdi-checkbox-marked-circle"
+        @click.prevent="emits('setTaskDone')"
+      >
+      </v-btn>
     </template>
     <p
       class="font-weight-bold pl-0"
@@ -33,6 +38,7 @@
   </v-card>
 </template>
 <script setup>
+const emits = defineEmits(["setTaskDone"]);
 const props = defineProps({
   item: {
     type: Object,

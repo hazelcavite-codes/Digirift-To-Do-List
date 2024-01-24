@@ -27,6 +27,15 @@ export function useTodo() {
     tasks.splice(index, 1);
   };
 
+  const setTaskList = (taskList) => {
+    for (let x = taskList.length - 1; x >= 0; x--) {
+      if (tasks[x].status.done) {
+        tasks.splice(x, 1);
+      }
+    }
+    return tasks;
+  };
+
   const setDoneStatus = (index) => {
     tasks[index].status.done = !tasks[index].status.done;
   };
@@ -35,6 +44,7 @@ export function useTodo() {
     tasks,
     addTask,
     removeTask,
+    setTaskList,
     setDoneStatus,
   };
 }

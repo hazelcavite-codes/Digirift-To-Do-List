@@ -3,12 +3,13 @@
     <TodoActionButtons
       :totalTasks="taskList.length"
       :totalDoneTasks="getTotalDoneTasks()"
+      @removeDoneTasks="removeDoneTasks()"
     />
     <div v-for="(item, index) in taskList" class="w-100 justify-center px-5">
       <TodoCard
         :item="item"
         class="w-100 todo-card"
-        @click.prevent="setTaskDone(index)"
+        @setTaskDone="setTaskDone(index)"
       />
     </div>
     <v-row class="align-end">
@@ -39,7 +40,7 @@
 import { ref, computed } from "vue";
 import { useTodo } from "@/composables/useTodo.js";
 
-const { tasks, addTask, setDoneStatus } = useTodo();
+const { tasks, addTask, setDoneStatus, setTaskList } = useTodo();
 const taskInput = ref("");
 
 const taskList = computed(() => {
@@ -68,6 +69,10 @@ const getTotalDoneTasks = () => {
     }
   });
   return doneCounter;
+};
+const removeDoneTasks = () => {
+  let newArr = tasks.filter((value) => value.status.done !== false);
+  setTaskList(newArr);
 };
 </script>
 <style lang="scss" scoped>
