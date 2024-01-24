@@ -4,12 +4,14 @@
       :totalTasks="taskList.length"
       :totalDoneTasks="getTotalDoneTasks()"
       @removeDoneTasks="removeDoneTasks()"
+      @removeTasks="removeTasks()"
     />
     <div v-for="(item, index) in taskList" class="w-100 justify-center px-5">
       <TodoCard
         :item="item"
         class="w-100 todo-card"
         @setTaskDone="setTaskDone(index)"
+        @removeTaskItem="removeTaskItem(item.id, index)"
       />
     </div>
     <v-row class="align-end">
@@ -40,11 +42,11 @@
 import { ref, computed } from "vue";
 import { useTodo } from "@/composables/useTodo.js";
 
-const { tasks, addTask, setDoneStatus, setTaskList } = useTodo();
+const { tasks, addTask, setDoneStatus, removeTask, removeAllTasks } = useTodo();
 const taskInput = ref("");
 
 const taskList = computed(() => {
-  return tasks;
+  return tasks.value;
 });
 const addNewTask = () => {
   let data = {
@@ -63,7 +65,7 @@ const setTaskDone = (index) => {
 const getTotalDoneTasks = () => {
   let doneCounter = 0;
 
-  tasks.forEach((task) => {
+  tasks.value.forEach((task) => {
     if (task.status.done) {
       doneCounter++;
     }
@@ -71,8 +73,17 @@ const getTotalDoneTasks = () => {
   return doneCounter;
 };
 const removeDoneTasks = () => {
-  let newArr = tasks.filter((value) => value.status.done !== false);
-  setTaskList(newArr);
+  tasks.value.forEach((task, index) => {
+    if (task.status.done) {
+      removeTask(task.id, index);
+    }
+  });
+};
+const removeTaskItem = (taskId, index) => {
+  removeTask(taskId, index);
+};
+const removeTasks = () => {
+  removeAllTasks();
 };
 </script>
 <style lang="scss" scoped>

@@ -39,13 +39,14 @@
       size="small"
       class="btn bg-error text-none ml-2"
       prepend-icon="mdi-delete"
+      @click="emits('removeTasks')"
     >
       Tasks
     </v-btn>
   </div>
 </template>
 <script setup>
-const emits = defineEmits(["removeDoneTasks"]);
+const emits = defineEmits(["removeDoneTasks", "removeTasks"]);
 const props = defineProps({
   totalTasks: {
     type: Number,

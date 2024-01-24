@@ -30,15 +30,18 @@
     >
       {{ item.name }}
     </p>
-    <v-icon
+    <v-btn
+      size="sm"
+      variant="plain"
+      class="trash-icon ml-auto mr-3 text-error"
       icon="mdi-delete"
-      color="error"
-      class="trash-icon ml-auto mr-3"
-    ></v-icon>
+      @click.prevent="emits('removeTaskItem')"
+    >
+    </v-btn>
   </v-card>
 </template>
 <script setup>
-const emits = defineEmits(["setTaskDone"]);
+const emits = defineEmits(["setTaskDone", "removeTaskItem"]);
 const props = defineProps({
   item: {
     type: Object,
