@@ -19,6 +19,7 @@
   },
   "dependencies": {
     "@mdi/font": "^7.4.47",
+    "vue3-perfect-scrollbar": "^1.6.1",
     "vuex": "^4.0.2"
   }
 }

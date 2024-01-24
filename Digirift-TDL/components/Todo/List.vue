@@ -6,15 +6,17 @@
       @removeDoneTasks="removeDoneTasks()"
       @removeTasks="removeTasks()"
     />
-    <div v-for="(item, index) in taskList" class="w-100 justify-center px-5">
-      <TodoCard
-        :item="item"
-        class="w-100 todo-card"
-        @setTaskDone="setTaskDone(index)"
-        @removeTaskItem="removeTaskItem(item.id, index)"
-      />
-    </div>
-    <v-row class="align-end">
+    <perfect-scrollbar>
+      <div v-for="(item, index) in taskList" class="w-100 justify-center px-5">
+        <TodoCard
+          :item="item"
+          class="w-100 todo-card"
+          @setTaskDone="setTaskDone(index)"
+          @removeTaskItem="removeTaskItem(item.id, index)"
+        />
+      </div>
+    </perfect-scrollbar>
+    <v-row class="align-end mt-5">
       <v-col>
         <div class="textfield-div bg-grey-lighten-3 pt-5">
           <v-text-field
@@ -24,6 +26,7 @@
             class="px-5 pt-0 h-30 align-end textfield text-primary"
             rounded="xl"
             color="primary"
+            @keyup.enter="addNewTask()"
           >
             <template v-slot:append-inner>
               <v-icon
@@ -85,8 +88,14 @@ const removeTaskItem = (taskId, index) => {
 const removeTasks = () => {
   removeAllTasks();
 };
+watch(tasks, (newTasks) => {
+  localStorage.setItem("tasks", JSON.stringify(newTasks));
+});
 </script>
 <style lang="scss" scoped>
+.ps {
+  height: 400px;
+}
 .card-div {
   box-shadow: none !important;
   max-height: 500px;

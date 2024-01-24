@@ -1,11 +1,45 @@
-import { ref, reactive } from "vue";
+import { ref, watch, onMounted } from "vue";
 
 export function useTodo() {
   const tasks = ref([]);
 
+  const getTasksFromLocalStorage = () => {
+    try {
+      const storedTasks = localStorage.getItem("tasks");
+      return storedTasks ? JSON.parse(storedTasks) : [];
+    } catch (error) {
+      console.error("Error accessing localStorage:", error);
+      return [];
+    }
+  };
+
+  const saveTasksToLocalStorage = (tasks) => {
+    try {
+      localStorage.setItem("tasks", JSON.stringify(tasks));
+    } catch (error) {
+      console.error("Error accessing localStorage:", error);
+    }
+  };
+
+  onMounted(() => {
+    // Load tasks from localStorage when the component is mounted
+    tasks.value = getTasksFromLocalStorage();
+  });
+
+  // Watch for changes in tasks and update localStorage accordingly
+  watch(
+    tasks,
+    (newTasks) => {
+      saveTasksToLocalStorage(newTasks);
+    },
+    { deep: true }
+  );
+
   const addTask = (task) => {
-    tasks.value.push(task);
-    return tasks.value;
+    if (task) {
+      tasks.value.push(task);
+      return tasks.value;
+    }
   };
 
   const removeTask = (taskId) => {

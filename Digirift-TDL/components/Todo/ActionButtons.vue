@@ -28,6 +28,7 @@
       </div>
     </v-btn>
     <v-btn
+      v-if="props.totalDoneTasks > 0"
       size="small"
       class="btn bg-error text-none ml-2"
       prepend-icon="mdi-delete"
